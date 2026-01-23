@@ -1,16 +1,14 @@
-# 基于Halo官方社区版镜像，复用所有官方启动逻辑
+# 直接使用 Halo 社区版官方 Docker 镜像（替换为 Docker Hub 地址，兼容性更好）
 FROM halohub/halo:2.22
 
-# 维护者信息（可选，删了也不影响）
+# 维护者信息（可选）
 LABEL maintainer="muff-cn 2138543006@qq.com"
 
-# 自定义JVM参数（可选，也可在运行时通过-e传递，优先级更高）
+# 复用官方镜像的环境变量、端口、工作目录配置，无需额外修改
+# 官方镜像已内置：暴露8090端口、工作目录/root/.halo2、JVM参数配置等
+
+# 自定义JVM参数（可选，覆盖官方默认值）
 ENV JVM_OPTS="-Xmx256m -Xms256m"
 
-# 显式暴露8090端口（与官方一致，平台检测更友好）
-EXPOSE 8090
-
-# 声明数据卷（与官方一致，保证数据持久化，平台自动挂载）
-VOLUME ["/root/.halo2"]
-
-# 【关键】不写CMD/ENTRYPOINT，完全复用官方镜像的默认启动命令
+# 启动命令沿用官方镜像的默认启动逻辑
+CMD ["sh", "-c", "java $JVM_OPTS -jar /app/halo.jar"]
